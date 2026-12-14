@@ -22,6 +22,9 @@ A small learning POC for AWS, FastAPI, FastMCP and Terraform. Python computes al
 
 ## Commands
 ```
+# Install (dev)
+pip install -r requirements-dev.txt
+
 # Test backend
 pytest -q
 
@@ -43,5 +46,11 @@ Environment variables: `DATABASE_URL` (SQLite locally, Postgres in the cloud), `
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
 - docs/DEPLOY.md: deployment steps (added in P6)
 
+## API
+- `POST /api/calc/loan`, `POST /api/calc/savings`
+- `POST/GET /api/scenarios`, `GET/DELETE /api/scenarios/{id}`
+- `POST /api/explain` (1 or 2 scenario ids of the same type; cached, 30 fresh calls per day)
+- `GET /health` (no secret needed). All other routes need the `X-Origin-Secret` header when `ORIGIN_SECRET` is set.
+
 ## Status
-Planning complete. No code yet; see the Status checklist in CLAUDE.md.
+Done: P1 calc engine, P2 API + DB + security, P3 explainer. Next: P4 MCP, P5 frontend, P6 Terraform. See the Status checklist in CLAUDE.md.
