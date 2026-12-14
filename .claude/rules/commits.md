@@ -6,6 +6,10 @@
 - Never commit code that fails tests or leaves the app broken.
 - Never push to a remote unless I ask.
 
+## Branches
+- Create a new branch before committing. Never commit directly to `main`.
+- Name it after the work, for example `p1-calc-engine` or `docs-readme`.
+
 ## What to include
 - Make each commit one logical change. Do not mix unrelated changes.
 - Stage specific files by name. Do not use `git add .` or `git add -A`.
