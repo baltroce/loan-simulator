@@ -4,3 +4,4 @@ fastapi==0.168.0  # P2: REST API
 pydantic==2.14.4  # P2: input validation and bounds (imported directly)
 sqlalchemy==2.1.10  # P2: scenario storage (SQLite local, Postgres cloud)
 uvicorn==0.57.0  # P2: ASGI server
+boto3==1.44.23  # P3: Bedrock Converse client

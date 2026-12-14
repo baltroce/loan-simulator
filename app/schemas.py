@@ -5,7 +5,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ScenarioType(StrEnum):
@@ -118,3 +118,23 @@ class ScenarioOut(BaseModel):
     inputs: dict[str, Any]
     results: dict[str, Any]
     created_at: datetime
+
+
+class ExplainRequest(_Strict):
+    """Explain one scenario, or compare two of the same type."""
+
+    scenario_ids: Annotated[list[int], Field(min_length=1, max_length=2)]
+
+    @model_validator(mode="after")
+    def _ids_are_distinct(self) -> "ExplainRequest":
+        if len(set(self.scenario_ids)) != len(self.scenario_ids):
+            raise ValueError("scenario_ids must be distinct")
+        return self
+
+
+class ExplainOut(BaseModel):
+    """Explanation text, whether it came from the cache, and the model used."""
+
+    text: str
+    cached: bool
+    model: str
