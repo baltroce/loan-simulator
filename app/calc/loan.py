@@ -21,9 +21,9 @@ def _run(
     payment: Decimal,
     extra_monthly: Decimal,
     total_months: int,
-    yearly: list | None,
 ):
-    """Simulate the monthly loop; return (months, total_interest), filling yearly if given."""
+    """Simulate the monthly loop; return (months, total_interest, yearly)."""
+    yearly: list = []
     balance, months, total_interest = principal, 0, ZERO
     year_interest = year_principal = ZERO
     while balance > 0:
@@ -37,7 +37,7 @@ def _run(
         total_interest += interest
         year_interest += interest
         year_principal += principal_paid
-        if yearly is not None and (months % 12 == 0 or balance == 0):
+        if months % 12 == 0 or balance == 0:
             yearly.append(
                 {
                     "year": (months - 1) // 12 + 1,
@@ -47,7 +47,7 @@ def _run(
                 }
             )
             year_interest = year_principal = ZERO
-    return months, total_interest
+    return months, total_interest, yearly
 
 
 def loan_schedule(
@@ -61,12 +61,10 @@ def loan_schedule(
     rate = monthly_rate(annual_rate_pct)
     total_months = years * 12
     payment = _payment(principal, rate, total_months)
-    yearly: list = []
-    months, total_interest = _run(principal, rate, payment, extra_monthly, total_months, yearly)
+    months, total_interest, yearly = _run(principal, rate, payment, extra_monthly, total_months)
+    interest_without_extra = total_interest
     if extra_monthly:
-        _, interest_without_extra = _run(principal, rate, payment, ZERO, total_months, None)
-    else:
-        interest_without_extra = total_interest
+        _, interest_without_extra, _ = _run(principal, rate, payment, ZERO, total_months)
     return {
         "payment": payment,
         "total_interest": total_interest,
