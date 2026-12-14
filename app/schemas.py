@@ -103,7 +103,8 @@ class SavingsScenarioCreate(_Strict):
     inputs: SavingsInput
 
 
-ScenarioCreate = Annotated[LoanScenarioCreate | SavingsScenarioCreate, Field(discriminator="type")]
+NewScenario = LoanScenarioCreate | SavingsScenarioCreate
+ScenarioCreate = Annotated[NewScenario, Field(discriminator="type")]
 
 
 class ScenarioOut(BaseModel):

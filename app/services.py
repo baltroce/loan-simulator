@@ -9,10 +9,9 @@ from app.models import Scenario
 from app.schemas import (
     LoanInput,
     LoanResult,
-    LoanScenarioCreate,
+    NewScenario,
     SavingsInput,
     SavingsResult,
-    SavingsScenarioCreate,
     ScenarioType,
 )
 
@@ -33,7 +32,7 @@ _CALCULATORS = {
 }
 
 
-def create_scenario(session: Session, payload: LoanScenarioCreate | SavingsScenarioCreate) -> Scenario:
+def create_scenario(session: Session, payload: NewScenario) -> Scenario:
     """Recompute results from the inputs and store the scenario."""
     results = _CALCULATORS[payload.type](payload.inputs)
     scenario = Scenario(
