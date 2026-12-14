@@ -1,1 +1,2 @@
 # Runtime dependencies (pinned). Added per phase.
+pytest==9.2.0  # test runner, needed locally and in CI
