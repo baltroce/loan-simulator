@@ -39,7 +39,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 
 ## Status
 - [x] P1 calc engine + tests
-- [ ] P2 API + DB + tests
+- [x] P2 API + DB + tests
 - [ ] P3 explainer + tests (fake Bedrock client)
 - [ ] P4 MCP + tests (FastMCP in-memory Client)
 - [ ] P5 frontend
