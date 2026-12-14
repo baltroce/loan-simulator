@@ -5,9 +5,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastmcp.utilities.lifespan import combine_lifespans
 
 from app.api import router
 from app.db import init_db
+from app.mcp_server import mcp
 from app.security import OriginSecretMiddleware
 
 
@@ -18,8 +20,10 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Loan & Savings Simulator", lifespan=lifespan)
+mcp_app = mcp.http_app(path="/", stateless_http=True)
+app = FastAPI(title="Loan & Savings Simulator", lifespan=combine_lifespans(lifespan, mcp_app.lifespan))
 app.include_router(router)
+app.mount("/mcp", mcp_app)
 
 
 @app.get("/health")

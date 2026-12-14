@@ -50,7 +50,8 @@ Environment variables: `DATABASE_URL` (SQLite locally, Postgres in the cloud), `
 - `POST /api/calc/loan`, `POST /api/calc/savings`
 - `POST/GET /api/scenarios`, `GET/DELETE /api/scenarios/{id}`
 - `POST /api/explain` (1 or 2 scenario ids of the same type; cached, 30 fresh calls per day)
+- `/mcp` MCP endpoint (streamable HTTP, stateless) with read-only tools; `include_yearly` is off by default.
 - `GET /health` (no secret needed). All other routes need the `X-Origin-Secret` header when `ORIGIN_SECRET` is set.
 
 ## Status
-Done: P1 calc engine, P2 API + DB + security, P3 explainer. Next: P4 MCP, P5 frontend, P6 Terraform. See the Status checklist in CLAUDE.md.
+Done: P1 calc engine, P2 API + DB + security, P3 explainer, P4 MCP. Next: P5 frontend, P6 Terraform. See the Status checklist in CLAUDE.md.
