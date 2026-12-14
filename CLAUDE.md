@@ -1,0 +1,43 @@
+# Loan & Savings Simulator (POC)
+Python 3.14. Python computes all numbers (Decimal, EUR). The LLM only explains results.
+Source of truth: docs/SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propose alternatives.
+
+## Rules
+- Read only files named in the task. Don't explore the repo or re-read files you just edited.
+- Never read or print .env, *.tfvars, *.tfstate*.
+- Never run terraform plan/apply/destroy or any AWS command. Only `terraform fmt` and `terraform init -backend=false && terraform validate`.
+- Money: Decimal, ROUND_HALF_UP to cents each period. Never float.
+- LLM input: compact JSON (inputs + key results), never the full schedule.
+- REST and MCP call the same service functions.
+- No pandas/numpy, auth, extra features, or frontend tests.
+- Ask only real blockers (max 3 questions).
+- Replies: max 5 lines. No recap of code you wrote.
+- Tests run quietly; show failures only.
+- After a phase: update Status, then stop. Don't start the next phase.
+
+## Detailed rules
+- Commits: .claude/rules/commits.md
+- Testing: .claude/rules/testing.md
+- Security: .claude/rules/security.md
+
+## Layout
+- backend/app/: calc, schemas, db, models, api, explain, mcp_server, security, main
+- backend/tests/
+- frontend/: Vite + React + TS + Recharts
+- infra/: flat Terraform, local state
+- deploy/: systemd unit
+- docs/: SPEC.md, PLAN.md, DEPLOY.md
+
+## Commands
+- Test backend: `cd backend && pytest -q`
+- Run API: `cd backend && uvicorn app.main:app --reload`
+- Build frontend: `cd frontend && npm run build --silent`
+- Check Terraform: `cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color`
+
+## Status
+- [ ] P1 calc engine + tests
+- [ ] P2 API + DB + tests
+- [ ] P3 explainer + tests (fake Bedrock client)
+- [ ] P4 MCP + tests (FastMCP in-memory Client)
+- [ ] P5 frontend
+- [ ] P6 Terraform + docs/DEPLOY.md + systemd unit
