@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 import pytest
+from fastapi import status
 
 LOAN = {"principal": "200000", "annual_rate_pct": "4", "years": 30, "extra_monthly": "0"}
 SAVINGS = {
@@ -43,7 +44,7 @@ def _bound_cases():
 def test_health_returns_ok(client):
     """GET /health answers 200 with status ok."""
     response = client.get("/health")
-    assert response.status_code == 200
+    assert response.status_code == status.HTTP_200_OK
     assert response.json() == {"status": "ok"}
 
 
@@ -88,23 +89,23 @@ def test_calc_savings_inflation_lowers_real_balance(client):
 def test_calc_bounds_accept_edge_and_reject_outside(client, path, base, field, value, ok):
     """Each bound succeeds exactly on the edge and returns 422 just outside."""
     payload = {**base, field: value if field == "years" else str(value)}
-    assert client.post(path, json=payload).status_code == (200 if ok else 422)
+    assert client.post(path, json=payload).status_code == (status.HTTP_200_OK if ok else status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
 def test_calc_rejects_unknown_field(client):
     """Unexpected fields return 422."""
-    assert client.post("/api/calc/loan", json={**LOAN, "bogus": 1}).status_code == 422
+    assert client.post("/api/calc/loan", json={**LOAN, "bogus": 1}).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_calc_rejects_fractional_cents(client):
     """More than two decimals for money returns 422."""
-    assert client.post("/api/calc/loan", json={**LOAN, "principal": "100.001"}).status_code == 422
+    assert client.post("/api/calc/loan", json={**LOAN, "principal": "100.001"}).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_scenario_create_recomputes_and_stores_results(client):
     """POST /api/scenarios stores server-computed results."""
     response = client.post("/api/scenarios", json={"type": "loan", "name": "House", "inputs": LOAN})
-    assert response.status_code == 201
+    assert response.status_code == status.HTTP_201_CREATED
     body = response.json()
     assert body["type"] == "loan"
     assert body["name"] == "House"
@@ -115,25 +116,25 @@ def test_scenario_create_recomputes_and_stores_results(client):
 def test_scenario_create_rejects_client_supplied_results(client):
     """Clients cannot inject results: the extra field returns 422."""
     payload = {"type": "loan", "name": "x", "inputs": LOAN, "results": {"payment": "1.00"}}
-    assert client.post("/api/scenarios", json=payload).status_code == 422
+    assert client.post("/api/scenarios", json=payload).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_scenario_create_rejects_mismatched_inputs(client):
     """Savings inputs under type loan return 422."""
     payload = {"type": "loan", "name": "x", "inputs": SAVINGS}
-    assert client.post("/api/scenarios", json=payload).status_code == 422
+    assert client.post("/api/scenarios", json=payload).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_scenario_create_rejects_unknown_type(client):
     """An unknown scenario type returns 422."""
     payload = {"type": "mortgage", "name": "x", "inputs": LOAN}
-    assert client.post("/api/scenarios", json=payload).status_code == 422
+    assert client.post("/api/scenarios", json=payload).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_scenario_create_rejects_out_of_range_inputs(client):
     """Bounds also apply to saved scenarios."""
     payload = {"type": "loan", "name": "x", "inputs": {**LOAN, "years": 41}}
-    assert client.post("/api/scenarios", json=payload).status_code == 422
+    assert client.post("/api/scenarios", json=payload).status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
 
 def test_scenario_list_get_and_delete(client):
@@ -146,12 +147,12 @@ def test_scenario_list_get_and_delete(client):
     assert client.get(f"/api/scenarios/{first['id']}").json()["name"] == "A"
     assert client.get(f"/api/scenarios/{second['id']}").json()["results"]["final_balance"]
 
-    assert client.delete(f"/api/scenarios/{first['id']}").status_code == 204
-    assert client.get(f"/api/scenarios/{first['id']}").status_code == 404
+    assert client.delete(f"/api/scenarios/{first['id']}").status_code == status.HTTP_204_NO_CONTENT
+    assert client.get(f"/api/scenarios/{first['id']}").status_code == status.HTTP_404_NOT_FOUND
     assert len(client.get("/api/scenarios").json()) == 1
 
 
 def test_scenario_unknown_id_returns_404(client):
     """GET and DELETE of an unknown id return 404."""
-    assert client.get("/api/scenarios/999").status_code == 404
-    assert client.delete("/api/scenarios/999").status_code == 404
+    assert client.get("/api/scenarios/999").status_code == status.HTTP_404_NOT_FOUND
+    assert client.delete("/api/scenarios/999").status_code == status.HTTP_404_NOT_FOUND

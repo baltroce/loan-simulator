@@ -3,6 +3,7 @@
 import hmac
 import os
 
+from fastapi import status
 from fastapi.responses import JSONResponse
 
 SECRET_HEADER = b"x-origin-secret"
@@ -34,6 +35,6 @@ class OriginSecretMiddleware:
         if scope["type"] == "lifespan" or self._is_allowed(scope):
             await self.app(scope, receive, send)
         elif scope["type"] == "http":
-            await JSONResponse({"detail": "Forbidden"}, status_code=403)(scope, receive, send)
+            await JSONResponse({"detail": "Forbidden"}, status_code=status.HTTP_403_FORBIDDEN)(scope, receive, send)
         else:
-            await send({"type": "websocket.close", "code": 1008})
+            await send({"type": "websocket.close", "code": status.WS_1008_POLICY_VIOLATION})

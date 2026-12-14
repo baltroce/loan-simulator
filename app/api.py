@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app import services
@@ -21,7 +21,7 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 
 def _not_found() -> HTTPException:
-    return HTTPException(status_code=404, detail="Scenario not found")
+    return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scenario not found")
 
 
 @router.post("/calc/loan")
@@ -36,7 +36,7 @@ def calc_savings(inputs: SavingsInput) -> SavingsResult:
     return services.calculate_savings(inputs)
 
 
-@router.post("/scenarios", status_code=201)
+@router.post("/scenarios", status_code=status.HTTP_201_CREATED)
 def create_scenario(payload: ScenarioCreate, session: SessionDep) -> ScenarioOut:
     """Save a scenario (results recomputed on the server)."""
     return services.create_scenario(session, payload)
@@ -57,7 +57,7 @@ def get_scenario(scenario_id: int, session: SessionDep) -> ScenarioOut:
     return scenario
 
 
-@router.delete("/scenarios/{scenario_id}", status_code=204)
+@router.delete("/scenarios/{scenario_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_scenario(scenario_id: int, session: SessionDep) -> None:
     """Delete a saved scenario."""
     if not services.delete_scenario(session, scenario_id):
