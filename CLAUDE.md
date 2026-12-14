@@ -10,6 +10,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - LLM input: compact JSON (inputs + key results), never the full schedule.
 - REST and MCP call the same service functions.
 - Use `Enum` (e.g. `StrEnum`) for fixed value sets (scenario type, etc.), not bare strings.
+- Use descriptive names for variables and parameters (`total_months`, not `n`). No one-letter names except loop indexes.
 - Add a short docstring to every public module, class, and function.
 - No pandas/numpy, auth, extra features, or frontend tests.
 - Ask only real blockers (max 3 questions).
