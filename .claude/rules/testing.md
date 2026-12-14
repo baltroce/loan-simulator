@@ -1,7 +1,7 @@
 ---
 paths:
-  - "backend/tests/**/*.py"
-  - "backend/app/**/*.py"
+  - "tests/**/*.py"
+  - "app/**/*.py"
 ---
 
 # Testing rules

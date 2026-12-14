@@ -1,6 +1,6 @@
 # Loan & Savings Simulator (POC)
 Python 3.14. Python computes all numbers (Decimal, EUR). The LLM only explains results.
-Source of truth: docs/SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propose alternatives.
+Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propose alternatives.
 
 ## Rules
 - Read only files named in the task. Don't explore the repo or re-read files you just edited.
@@ -21,16 +21,16 @@ Source of truth: docs/SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't 
 - Security: .claude/rules/security.md
 
 ## Layout
-- backend/app/: calc, schemas, db, models, api, explain, mcp_server, security, main
-- backend/tests/
+- app/: calc/ (rounding, loan, savings), schemas, db, models, api, explain, mcp_server, security, main
+- tests/
 - frontend/: Vite + React + TS + Recharts
 - infra/: flat Terraform, local state
 - deploy/: systemd unit
-- docs/: SPEC.md, PLAN.md, DEPLOY.md
+- docs/: PLAN.md, technical.md, DEPLOY.md (SPEC.md is at the repo root)
 
 ## Commands
-- Test backend: `cd backend && pytest -q`
-- Run API: `cd backend && uvicorn app.main:app --reload`
+- Test backend: `pytest -q`
+- Run API: `uvicorn app.main:app --reload`
 - Build frontend: `cd frontend && npm run build --silent`
 - Check Terraform: `cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color`
 
