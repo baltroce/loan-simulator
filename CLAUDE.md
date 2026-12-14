@@ -9,6 +9,8 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - Money: Decimal, ROUND_HALF_UP to cents each period. Never float.
 - LLM input: compact JSON (inputs + key results), never the full schedule.
 - REST and MCP call the same service functions.
+- Use `Enum` (e.g. `StrEnum`) for fixed value sets (scenario type, etc.), not bare strings.
+- Add a short docstring to every public module, class, and function.
 - No pandas/numpy, auth, extra features, or frontend tests.
 - Ask only real blockers (max 3 questions).
 - Replies: max 5 lines. No recap of code you wrote.
@@ -35,7 +37,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - Check Terraform: `cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color`
 
 ## Status
-- [ ] P1 calc engine + tests
+- [x] P1 calc engine + tests
 - [ ] P2 API + DB + tests
 - [ ] P3 explainer + tests (fake Bedrock client)
 - [ ] P4 MCP + tests (FastMCP in-memory Client)
