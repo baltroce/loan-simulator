@@ -15,18 +15,18 @@ A small learning POC for AWS, FastAPI, FastMCP and Terraform. Python computes al
 - **AWS (us-east-2):** EC2, RDS PostgreSQL, CloudFront, SSM Parameter Store, Bedrock, managed with Terraform
 
 ## Project layout
-- `backend/` FastAPI app and tests
+- `app/` and `tests/` FastAPI backend and pytest tests
 - `frontend/` React app
 - `infra/` Terraform (flat files, local state)
-- `docs/` SPEC.md, PLAN.md, DEPLOY.md
+- `SPEC.md` requirements; `docs/` PLAN.md, technical.md, DEPLOY.md
 
 ## Commands
 ```
 # Test backend
-cd backend && pytest -q
+pytest -q
 
 # Run API
-cd backend && uvicorn app.main:app --reload
+uvicorn app.main:app --reload
 
 # Build frontend
 cd frontend && npm run build --silent
@@ -39,7 +39,7 @@ cd infra && terraform fmt && terraform init -backend=false && terraform validate
 Environment variables: `DATABASE_URL` (SQLite locally, Postgres in the cloud), `ORIGIN_SECRET`, `CORS_ORIGIN`, `BEDROCK_MODEL_ID` (default `amazon.nova-lite-v1:0`). Frontend: `VITE_API_BASE_URL`.
 
 ## Docs
-- [docs/SPEC.md](docs/SPEC.md): requirements and decisions
+- [SPEC.md](SPEC.md): requirements and decisions
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
 - docs/DEPLOY.md: deployment steps (added in P6)
 

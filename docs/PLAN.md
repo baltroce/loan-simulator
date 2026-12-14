@@ -6,7 +6,7 @@ Rules are in CLAUDE.md and requirements in SPEC.md. Read ONLY your phase's secti
 - Confirm the default VPC exists in us-east-2.
 
 ## P1 Calc engine
-Files: backend/requirements.txt, backend/pytest.ini (pythonpath = .), app/calc.py, tests/test_calc.py
+Files: requirements.txt, pytest.ini (pythonpath = .), app/calc/{rounding,loan,savings}.py, tests/{test_rounding,test_loan,test_savings}.py
 - Pure Decimal functions: loan_schedule(), savings_projection(). Loan payment = P*r/(1-(1+r)^-n), r=0 branch = P/n, last payment adjusted.
 - Loan results include payoff_months and interest_saved_vs_no_extra (second run without extra). yearly[] is aggregated from the monthly loop.
 - Savings: interest first, then contribution at month end. real_balance = nominal / (1+infl)^years.
