@@ -43,6 +43,6 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - [x] P1 calc engine + tests
 - [x] P2 API + DB + tests
 - [x] P3 explainer + tests (fake Bedrock client)
-- [ ] P4 MCP + tests (FastMCP in-memory Client)
+- [x] P4 MCP + tests (FastMCP in-memory Client)
 - [ ] P5 frontend
 - [ ] P6 Terraform + docs/DEPLOY.md + systemd unit
