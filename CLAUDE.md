@@ -11,6 +11,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - REST and MCP call the same service functions.
 - Use `Enum` (e.g. `StrEnum`) for fixed value sets (scenario type, etc.), not bare strings.
 - Use descriptive names for variables and parameters (`total_months`, not `n`). No one-letter names except loop indexes.
+- Use `fastapi.status` constants (`status.HTTP_404_NOT_FOUND`) for HTTP codes, not numbers.
 - Add a short docstring to every public module, class, and function.
 - No pandas/numpy, auth, extra features, or frontend tests.
 - Ask only real blockers (max 3 questions).
@@ -39,7 +40,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 
 ## Status
 - [x] P1 calc engine + tests
-- [ ] P2 API + DB + tests
+- [x] P2 API + DB + tests
 - [ ] P3 explainer + tests (fake Bedrock client)
 - [ ] P4 MCP + tests (FastMCP in-memory Client)
 - [ ] P5 frontend

@@ -1,2 +1,6 @@
 # Runtime dependencies (pinned). Added per phase.
 pytest==9.2.0  # test runner, needed locally and in CI
+fastapi==0.168.0  # P2: REST API
+pydantic==2.14.4  # P2: input validation and bounds (imported directly)
+sqlalchemy==2.1.10  # P2: scenario storage (SQLite local, Postgres cloud)
+uvicorn==0.57.0  # P2: ASGI server
