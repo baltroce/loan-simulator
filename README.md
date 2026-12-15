@@ -38,6 +38,9 @@ cd frontend && npm run build --silent
 cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color
 ```
 
+## Frontend
+Copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL` (the API base URL, no trailing slash). Then `cd frontend && npm ci && npm run dev` and open the printed URL with the API running. Tabs: Loan, Savings, Saved (select 2 scenarios of the same type to Compare). `amplify.yml` at the repo root builds it on Amplify.
+
 ## Configuration
 Environment variables: `DATABASE_URL` (SQLite locally, Postgres in the cloud), `ORIGIN_SECRET`, `CORS_ORIGIN`, `BEDROCK_MODEL_ID` (default `amazon.nova-lite-v1:0`). Frontend: `VITE_API_BASE_URL`.
 
@@ -94,4 +97,4 @@ Notes: money values come back as strings. `explain_scenarios` needs AWS credenti
 - `GET /health` (no secret needed). All other routes need the `X-Origin-Secret` header when `ORIGIN_SECRET` is set.
 
 ## Status
-Done: P1 calc engine, P2 API + DB + security, P3 explainer, P4 MCP. Next: P5 frontend, P6 Terraform. See the Status checklist in CLAUDE.md.
+Done: P1 calc engine, P2 API + DB + security, P3 explainer, P4 MCP, P5 frontend. Next: P6 Terraform. See the Status checklist in CLAUDE.md.
