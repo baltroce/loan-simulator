@@ -1,0 +1,49 @@
+#!/bin/bash
+# Boot script rendered by Terraform. It contains no secrets: they are read from SSM below.
+set -euo pipefail
+exec > >(tee /var/log/loan-simulator-setup.log) 2>&1
+
+dnf install -y git python${python_version} python${python_version}-pip
+
+useradd --system --home-dir /opt/loan-simulator --shell /sbin/nologin loan || true
+git clone --depth 1 --branch ${repo_ref} ${repo_url} /opt/loan-simulator
+python${python_version} -m venv /opt/loan-simulator/.venv
+/opt/loan-simulator/.venv/bin/pip install -r /opt/loan-simulator/requirements.txt
+chown -R loan:loan /opt/loan-simulator
+
+get_param() {
+  aws ssm get-parameter --region ${region} --name "$1" --with-decryption \
+    --query Parameter.Value --output text
+}
+
+umask 077
+cat > /etc/loan-simulator.env <<ENV
+DATABASE_URL=$(get_param /loan-simulator/DATABASE_URL)
+ORIGIN_SECRET=$(get_param /loan-simulator/ORIGIN_SECRET)
+BEDROCK_MODEL_ID=${bedrock_model_id}
+AWS_REGION=${region}
+CORS_ORIGIN=${cors_origin}
+ENV
+umask 022
+
+cat > /etc/systemd/system/loan-simulator.service <<'UNIT'
+[Unit]
+Description=Loan and Savings Simulator API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=loan
+WorkingDirectory=/opt/loan-simulator
+EnvironmentFile=/etc/loan-simulator.env
+ExecStart=/opt/loan-simulator/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now loan-simulator
