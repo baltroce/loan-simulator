@@ -16,6 +16,7 @@ A small learning POC for AWS, FastAPI, FastMCP and Terraform. Python computes al
 
 ## Project layout
 - `app/` and `tests/` FastAPI backend and pytest tests
+- `frontend/src/` `api.ts` (API client), `Calculator.tsx` (config-driven Loan and Savings), `Saved.tsx`, `App.tsx` (tabs), `styles.css`
 - `frontend/` React app
 - `infra/` Terraform (flat files, local state)
 - `SPEC.md` requirements; `docs/` PLAN.md, technical.md, DEPLOY.md
@@ -38,8 +39,25 @@ cd frontend && npm run build --silent
 cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color
 ```
 
-## Frontend
-Copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL` (the API base URL, no trailing slash). Then `cd frontend && npm ci && npm run dev` and open the printed URL with the API running. Tabs: Loan, Savings, Saved (select 2 scenarios of the same type to Compare). `amplify.yml` at the repo root builds it on Amplify.
+## Using the frontend
+A single page built with Vite, React, TypeScript and Recharts. It talks to the REST API only.
+
+Run it locally:
+1. Start the API: `uvicorn app.main:app --reload` (default `http://localhost:8000`).
+2. Copy `frontend/.env.example` to `frontend/.env.local`. Set `VITE_API_BASE_URL` to the address where the backend runs, with no trailing slash and no `/api` (the app adds `/api/...` itself). Locally that is `http://localhost:8000`. When deployed it is the CloudFront HTTPS domain from the Terraform outputs (for example `https://d1234abcd.cloudfront.net`), set as an Amplify environment variable. Only `VITE_` variables are public, so never put secrets there.
+3. `cd frontend && npm ci && npm run dev`, then open the printed URL.
+
+Tabs:
+- **Loan** and **Savings**: move the sliders and the results and chart update about 300 ms later. Values outside the allowed ranges are not possible with the sliders; the API enforces the same bounds.
+- **Save**: stores the current inputs under the name you type (or the tab title). The server recomputes and stores the results.
+- **Explain**: enabled after saving. Shows a plain-language explanation of the saved scenario. Changing a slider clears it, so save again first.
+- **Saved**: lists saved scenarios with their key results. Tick one scenario and click **Explain**, or tick exactly two of the same type and click **Compare**. **Delete** removes a scenario.
+
+Notes:
+- Explanations are cached, and fresh ones are capped at 30 per day. When the cap is reached the page shows the API message.
+- Money values are shown as the exact strings the API returns. The footer carries the "not financial advice" disclaimer.
+- The deployed frontend must call the CloudFront URL. CloudFront adds the `X-Origin-Secret` header, so the browser never needs the secret. Set `CORS_ORIGIN` on the backend to the Amplify domain after the first deploy.
+- Build: `cd frontend && npm run build --silent`. `amplify.yml` at the repo root builds it on Amplify (`npm ci`, then `npm run build`, output in `frontend/dist`).
 
 ## Configuration
 Environment variables: `DATABASE_URL` (SQLite locally, Postgres in the cloud), `ORIGIN_SECRET`, `CORS_ORIGIN`, `BEDROCK_MODEL_ID` (default `amazon.nova-lite-v1:0`). Frontend: `VITE_API_BASE_URL`.
