@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { calculate, explain, saveScenario } from './api'
 import type { CalcResult, Payload, ScenarioType } from './api'
+import { useAction } from './useAction'
 
 const DEBOUNCE_MS = 300
 
@@ -114,8 +115,9 @@ export default function Calculator({ config }: { config: CalculatorConfig }) {
   const [name, setName] = useState('')
   const [savedId, setSavedId] = useState<number | null>(null)
   const [explanation, setExplanation] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
+  const { busy, error, setError, run } = useAction()
+  // Memoized so typing a name does not hand the chart new data (which would replay its animation).
+  const chartRows = useMemo(() => (result ? toChartRows(config, result) : []), [config, result])
 
   useEffect(() => {
     let stale = false
@@ -143,18 +145,6 @@ export default function Calculator({ config }: { config: CalculatorConfig }) {
     setValues({ ...values, [key]: value })
     setSavedId(null)
     setExplanation('')
-  }
-
-  async function run(action: () => Promise<void>) {
-    setBusy(true)
-    setError('')
-    try {
-      await action()
-    } catch (problem) {
-      setError((problem as Error).message)
-    } finally {
-      setBusy(false)
-    }
   }
 
   const save = () =>
@@ -205,7 +195,7 @@ export default function Calculator({ config }: { config: CalculatorConfig }) {
         {result && (
           <div className="chart">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={toChartRows(config, result)}>
+              <LineChart data={chartRows}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="year" />
                 <YAxis width={80} />

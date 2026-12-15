@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { deleteScenario, explain, listScenarios } from './api'
 import type { Scenario } from './api'
 import { CALCULATORS, formatValue } from './Calculator'
+import { useAction } from './useAction'
 
 const MAX_COMPARE = 2
 
@@ -9,20 +10,7 @@ export default function Saved({ active }: { active: boolean }) {
   const [scenarios, setScenarios] = useState<Scenario[]>([])
   const [selected, setSelected] = useState<number[]>([])
   const [explanation, setExplanation] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  async function run(action: () => Promise<void>) {
-    setBusy(true)
-    setError('')
-    try {
-      await action()
-    } catch (problem) {
-      setError((problem as Error).message)
-    } finally {
-      setBusy(false)
-    }
-  }
+  const { busy, error, run } = useAction()
 
   const reload = () =>
     run(async () => {
