@@ -35,7 +35,7 @@ data "aws_ami" "al2023" {
   }
 }
 
-data "aws_prefix_list" "cloudfront" {
+data "aws_ec2_managed_prefix_list" "cloudfront" {
   name = "com.amazonaws.global.cloudfront.origin-facing"
 }
 
@@ -135,7 +135,7 @@ resource "aws_security_group" "app" {
     from_port       = 8000
     to_port         = 8000
     protocol        = "tcp"
-    prefix_list_ids = [data.aws_prefix_list.cloudfront.id]
+    prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront.id]
   }
 
   egress {

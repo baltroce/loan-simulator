@@ -14,5 +14,9 @@ terraform {
 }
 
 provider "aws" {
-  region = var.region
+  region  = var.region
+  profile = "admin-loan-simulator"
+
+  # Safety: Terraform refuses to run if the credentials belong to any other account.
+  allowed_account_ids = ["496009540878"]
 }
