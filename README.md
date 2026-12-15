@@ -44,7 +44,7 @@ A single page built with Vite, React, TypeScript and Recharts. It talks to the R
 
 Run it locally:
 1. Start the API: `uvicorn app.main:app --reload` (default `http://localhost:8000`).
-2. Copy `frontend/.env.example` to `frontend/.env.local`. Set `VITE_API_BASE_URL` to the API URL, no trailing slash. Only `VITE_` variables are public, so never put secrets there.
+2. Copy `frontend/.env.example` to `frontend/.env.local`. Set `VITE_API_BASE_URL` to the address where the backend runs, with no trailing slash and no `/api` (the app adds `/api/...` itself). Locally that is `http://localhost:8000`. When deployed it is the CloudFront HTTPS domain from the Terraform outputs (for example `https://d1234abcd.cloudfront.net`), set as an Amplify environment variable. Only `VITE_` variables are public, so never put secrets there.
 3. `cd frontend && npm ci && npm run dev`, then open the printed URL.
 
 Tabs:
