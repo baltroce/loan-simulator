@@ -7,6 +7,11 @@ EC2 t3.micro (Amazon Linux 2023, Elastic IP, no SSH), RDS PostgreSQL db.t4g.micr
 
 ## Before you start
 - AWS credentials for the target account, Terraform 1.6 or newer.
+- Terraform takes no credentials in `.tf` or `.tfvars` files. The AWS provider uses the standard credential chain: `AWS_*` environment variables, then the `default` profile in `~/.aws/`. `plan` and `apply` build in whatever account those credentials belong to, so check it first:
+  - `infra/versions.tf` pins the profile `admin-loan-simulator` and `allowed_account_ids = ["496009540878"]`, so Terraform fails instead of applying to any other account. Run `aws sso login --profile admin-loan-simulator` (if SSO) before `plan`.
+  - Run `aws sts get-caller-identity` and confirm the account ID is the intended one.
+  - Select a profile with `$env:AWS_PROFILE = "<name>"` (PowerShell), and run `aws sso login --profile <name>` first if you use SSO.
+  - To see what was created, open the console in us-east-2 and look for the tag `Project = loan-simulator`.
 - Bedrock model access for `amazon.nova-lite-v1:0` enabled in us-east-2 (Bedrock console, Model access).
 - The default VPC exists in us-east-2.
 - This repository is readable without credentials from the EC2 instance (public repo), because the boot script runs `git clone`.
@@ -42,7 +47,7 @@ SECRET=$(terraform output -raw origin_secret)
 
 ## 3. Amplify (frontend, created by hand)
 1. Amplify console, Create new app, Host web app, connect the GitHub repository and the `main` branch.
-2. Amplify detects `amplify.yml` at the repo root (app root `frontend`).
+2. In Settings, Build, Edit, set Root directory `frontend`, Install command `npm ci`, Build command `npm run build`, Output directory `dist`. The newer console uses these fields and ignores `amplify.yml`. If the build fails with `Could not read package.json` at the repo root, the root directory is still `./`.
 3. Add the environment variable `VITE_API_BASE_URL` = the `cloudfront_url` output (no trailing slash, no `/api`). Only `VITE_` variables are public: never put the origin secret there.
 4. Deploy and open the Amplify URL (`https://main.<id>.amplifyapp.com`).
 

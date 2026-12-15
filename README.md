@@ -39,6 +39,14 @@ cd frontend && npm run build --silent
 cd infra && terraform fmt && terraform init -backend=false && terraform validate -no-color
 ```
 
+## AWS account for Terraform
+Terraform takes no credentials in `.tf` or `.tfvars` files. The AWS provider uses the standard credential chain: `AWS_*` environment variables, then the `default` profile in `~/.aws/`. `plan` and `apply` build in whatever account those credentials belong to, so check it first:
+- The provider in `infra/versions.tf` pins the profile `admin-loan-simulator` and `allowed_account_ids = ["496009540878"]`, so Terraform fails instead of applying to any other account.
+- Run `aws sts get-caller-identity` and confirm the account ID is the intended one.
+- Select a profile with `$env:AWS_PROFILE = "<name>"` (PowerShell), and run `aws sso login --profile <name>` first if you use SSO.
+- Run `terraform plan` and `apply` from `infra/` only after that check.
+- To see what was created, open the console in `us-east-2` and look for the tag `Project = loan-simulator`.
+
 ## Using the frontend
 A single page built with Vite, React, TypeScript and Recharts. It talks to the REST API only.
 
@@ -105,6 +113,8 @@ Notes: money values come back as strings. `explain_scenarios` needs AWS credenti
 ## Docs
 - [SPEC.md](SPEC.md): requirements and decisions
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
+- [docs/technical.md](docs/technical.md): modules, endpoints, explain flow, middleware, configuration
+- [docs/AWS.md](docs/AWS.md): the AWS services used, what they do and how they connect
 - [docs/DEPLOY.md](docs/DEPLOY.md): apply, smoke tests, Amplify, CORS, `claude mcp add`, teardown
 
 ## API
