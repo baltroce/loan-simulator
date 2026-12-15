@@ -18,7 +18,7 @@ A small learning POC for AWS, FastAPI, FastMCP and Terraform. Python computes al
 - `app/` and `tests/` FastAPI backend and pytest tests
 - `frontend/src/` `api.ts` (API client), `Calculator.tsx` (config-driven Loan and Savings), `Saved.tsx`, `App.tsx` (tabs), `styles.css`
 - `frontend/` React app
-- `infra/` Terraform (flat files, local state)
+- `infra/` Terraform (flat files, local state); the systemd unit is inline in `user_data.sh.tftpl`
 - `SPEC.md` requirements; `docs/` PLAN.md, technical.md, DEPLOY.md
 
 ## Commands
@@ -105,7 +105,7 @@ Notes: money values come back as strings. `explain_scenarios` needs AWS credenti
 ## Docs
 - [SPEC.md](SPEC.md): requirements and decisions
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
-- docs/DEPLOY.md: deployment steps (added in P6)
+- [docs/DEPLOY.md](docs/DEPLOY.md): apply, smoke tests, Amplify, CORS, `claude mcp add`, teardown
 
 ## API
 - `POST /api/calc/loan`, `POST /api/calc/savings`
@@ -115,4 +115,4 @@ Notes: money values come back as strings. `explain_scenarios` needs AWS credenti
 - `GET /health` (no secret needed). All other routes need the `X-Origin-Secret` header when `ORIGIN_SECRET` is set.
 
 ## Status
-Done: P1 calc engine, P2 API + DB + security, P3 explainer, P4 MCP, P5 frontend. Next: P6 Terraform. See the Status checklist in CLAUDE.md.
+Done: P1 calc engine, P2 API + DB + security, P3 explainer, P4 MCP, P5 frontend, P6 Terraform + deploy docs (validated only, never applied by Claude). See the Status checklist in CLAUDE.md.

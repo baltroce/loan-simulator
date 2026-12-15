@@ -30,7 +30,7 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - tests/
 - frontend/: Vite + React + TS + Recharts
 - infra/: flat Terraform, local state
-- deploy/: systemd unit
+- infra/user_data.sh.tftpl: boot script with the inline systemd unit (no deploy/ folder)
 - docs/: PLAN.md, technical.md, DEPLOY.md (SPEC.md is at the repo root)
 
 ## Commands
@@ -45,4 +45,4 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - [x] P3 explainer + tests (fake Bedrock client)
 - [x] P4 MCP + tests (FastMCP in-memory Client)
 - [x] P5 frontend
-- [ ] P6 Terraform + docs/DEPLOY.md + systemd unit
+- [x] P6 Terraform + docs/DEPLOY.md + systemd unit

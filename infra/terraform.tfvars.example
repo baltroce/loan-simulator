@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Never commit real values.
+region           = "us-east-2"
+repo_url         = "https://github.com/<owner>/loan-simulator.git"
+repo_ref         = "main"
+budget_email     = "you@example.com"
+enable_budget    = true
+cors_origin      = "*"    # first deploy only; then set the Amplify domain
+python_version   = "3.14" # use "3.13" if dnf cannot find 3.14
+bedrock_model_id = "amazon.nova-lite-v1:0"
