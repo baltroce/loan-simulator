@@ -1,4 +1,4 @@
-"""Calculation and scenario functions shared by REST (and MCP later)."""
+"""Calculation and scenario functions shared by REST and MCP."""
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session

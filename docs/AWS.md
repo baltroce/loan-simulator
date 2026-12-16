@@ -52,6 +52,4 @@ Claude Code reaches the MCP server through the same CloudFront address (`/mcp`).
 - Terraform is pinned to the profile and account ID in `infra/versions.tf`, so it cannot apply to another account.
 
 ## Known limits
-
-- There is no user login. The origin secret only stops direct access around CloudFront.
-- One EC2 instance and one database: no high availability. This is a learning POC.
+See [technical.md](technical.md#known-limits).
