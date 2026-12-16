@@ -46,3 +46,5 @@ Source of truth: SPEC.md. Phases: docs/PLAN.md. Decisions are FINAL; don't propo
 - [x] P4 MCP + tests (FastMCP in-memory Client)
 - [x] P5 frontend
 - [x] P6 Terraform + docs/DEPLOY.md + systemd unit
+- [x] Deployed: Terraform applied (account pinned in infra/versions.tf), Amplify frontend built from `main`
+- [ ] CORS tightened to the Amplify domain (DEPLOY.md section 4) and smoke tests passed
