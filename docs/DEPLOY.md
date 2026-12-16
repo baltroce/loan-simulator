@@ -14,7 +14,7 @@ EC2 t3.micro (Amazon Linux 2023, Elastic IP, no SSH), RDS PostgreSQL db.t4g.micr
   - To see what was created, open the console in us-east-2 and look for the tag `Project = loan-simulator`.
 - Bedrock model access for `amazon.nova-lite-v1:0` enabled in us-east-2 (Bedrock console, Model access).
 - The default VPC exists in us-east-2.
-- This repository is readable without credentials from the EC2 instance (public repo), because the boot script runs `git clone`.
+- **The GitHub repository must be public.** The EC2 boot script runs `git clone` without credentials, so a private repo makes the deploy fail.
 - The branch you deploy (`repo_ref`, default `main`) contains the code you want, pushed to GitHub.
 
 ## 1. Apply (you run it)

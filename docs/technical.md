@@ -8,6 +8,22 @@ Source of truth for requirements: `SPEC.md`. AWS services: `docs/AWS.md`. Deploy
 - REST and MCP call the same service functions (`app/services.py`).
 - The LLM gets compact JSON (inputs and key results), never the full schedule.
 
+## Architecture
+```mermaid
+flowchart LR
+    Claude["Claude Code / MCP client"] -->|"HTTP /mcp/ + X-Origin-Secret"| Guard
+    Web["React frontend"] -->|"REST /api/*"| Guard
+    subgraph API["FastAPI app"]
+        Guard["Origin-secret middleware"] --> MCP["MCP tools (read-only)"]
+        Guard --> REST["REST routes"]
+        MCP --> Services["services.py + explain.py"]
+        REST --> Services
+    end
+    Services --> Calc["calc/ (Decimal)"]
+    Services --> DB[("SQLite / Postgres")]
+    Services -->|"cached, 30 per day"| Bedrock["Bedrock"]
+```
+
 ## Backend modules (`app/`)
 
 | Module | Role |
@@ -34,7 +50,7 @@ Source of truth for requirements: `SPEC.md`. AWS services: `docs/AWS.md`. Deploy
 | `GET/DELETE /api/scenarios/{id}` | Read or delete one scenario. |
 | `POST /api/explain` | Explain 1 scenario, or compare 2 of the same type. Returns `{text, cached, model}`. |
 | `GET /health` | Health check, no secret needed. |
-| `/mcp` | MCP server (stateless HTTP). |
+| `/mcp` | MCP server (stateless HTTP). All routes except `/health` need `X-Origin-Secret` when `ORIGIN_SECRET` is set. |
 
 ## Explain flow
 1. Load the scenario or scenarios and build the compact JSON.
