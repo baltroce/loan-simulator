@@ -42,10 +42,10 @@ export const CALCULATORS: Record<ScenarioType, CalculatorConfig> = {
     type: 'loan',
     title: 'Loan',
     fields: [
-      { key: 'principal', label: 'Loan amount (EUR)', min: 0, max: 10_000_000, step: 1000 },
-      { key: 'annual_rate_pct', label: 'Interest rate (% per year)', min: 0, max: 30, step: 0.1 },
-      { key: 'years', label: 'Term (years)', min: 1, max: 40, step: 1, integer: true },
-      { key: 'extra_monthly', label: 'Extra payment per month (EUR)', min: 0, max: 100_000, step: 50 },
+      { key: 'principal', label: 'Loan amount (EUR)', min: 0, max: 300_000, step: 1000 },
+      { key: 'annual_rate_pct', label: 'Interest rate (% per year)', min: 0, max: 20, step: 0.1 },
+      { key: 'years', label: 'Term (years)', min: 1, max: 30, step: 1, integer: true },
+      { key: 'extra_monthly', label: 'Extra payment per month (EUR)', min: 0, max: 2_000, step: 50 },
     ],
     defaults: { principal: 200_000, annual_rate_pct: 4, years: 30, extra_monthly: 0 },
     summary: [
@@ -65,8 +65,8 @@ export const CALCULATORS: Record<ScenarioType, CalculatorConfig> = {
     type: 'savings',
     title: 'Savings',
     fields: [
-      { key: 'initial', label: 'Starting amount (EUR)', min: 0, max: 10_000_000, step: 1000 },
-      { key: 'monthly_contribution', label: 'Contribution per month (EUR)', min: 0, max: 100_000, step: 50 },
+      { key: 'initial', label: 'Starting amount (EUR)', min: 0, max: 100_000, step: 1000 },
+      { key: 'monthly_contribution', label: 'Contribution per month (EUR)', min: 0, max: 5_000, step: 50 },
       { key: 'annual_rate_pct', label: 'Interest rate (% per year)', min: 0, max: 30, step: 0.1 },
       { key: 'years', label: 'Duration (years)', min: 1, max: 40, step: 1, integer: true },
       { key: 'inflation_pct', label: 'Inflation (% per year)', min: 0, max: 20, step: 0.1 },
