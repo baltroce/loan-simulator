@@ -22,18 +22,16 @@ All in account `496009540878`, region us-east-2, created by Terraform in `infra/
 
 ## How they connect
 
-```
-Browser
-  |
-  +--> Amplify (frontend files)
-  |
-  +--> CloudFront --(HTTPS, adds X-Origin-Secret)--> EC2 (FastAPI + MCP, port 8000)
-                                                      |   |
-                                    reads secrets  <--+   +--> RDS PostgreSQL (port 5432)
-                                    (SSM, via IAM role)   |
-                                                          +--> Bedrock (explanations)
-
-Budgets --> email alert (watches the whole account's cost)
+```mermaid
+flowchart LR
+    Browser --> Amplify["Amplify<br/>frontend files"]
+    Browser --> CF[CloudFront]
+    Claude["Claude Code<br/>/mcp"] --> CF
+    CF -->|"HTTPS + X-Origin-Secret"| EC2["EC2<br/>FastAPI + MCP :8000"]
+    EC2 -->|":5432"| RDS[("RDS PostgreSQL")]
+    EC2 -->|explanations| Bedrock
+    EC2 -.->|"reads secrets via IAM role"| SSM["SSM Parameter Store"]
+    Budgets -.->|"cost alert"| Email
 ```
 
 Claude Code reaches the MCP server through the same CloudFront address (`/mcp`).
