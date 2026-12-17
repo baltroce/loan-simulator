@@ -49,6 +49,14 @@ Check with `claude mcp list` or `/mcp`. Never commit the secret.
 
 > Deploying needs a **public** GitHub repo: the EC2 boot script clones it without credentials.
 
+## Screenshots
+![Loan tab](images/loan-simulator-loan.png)
+![Savings tab](images/loan-simulator-savings.png)
+![Saved scenarios tab](images/loan-simulator-saved.png)
+
+## Architecture
+![AWS tools diagram](docs/images/aws-tools-diagram.png)
+
 ## Docs
 - [SPEC.md](SPEC.md): requirements and decisions
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
