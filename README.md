@@ -62,6 +62,7 @@ Check with `claude mcp list` or `/mcp`. Never commit the secret.
 - [docs/PLAN.md](docs/PLAN.md): build phases P1 to P6
 - [docs/technical.md](docs/technical.md): architecture diagram, modules, endpoints, explain flow, middleware
 - [docs/fastapi-overview.md](docs/fastapi-overview.md): beginner guide to the FastAPI server
+- [docs/terraform-overview.md](docs/terraform-overview.md): beginner guide to the Terraform setup
 - [docs/AWS.md](docs/AWS.md): AWS services and how they connect
 - [docs/DEPLOY.md](docs/DEPLOY.md): AWS account check, apply, smoke tests, Amplify, CORS, teardown
 
