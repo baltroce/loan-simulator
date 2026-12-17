@@ -2,6 +2,8 @@
 
 All in account `496009540878`, region us-east-2, created by Terraform in `infra/` (except Amplify, which you create by hand).
 
+![20261217T081546.663765Z.png](../../../Downloads/20261217T081546.663765Z.png)
+
 ## What each service does
 
 | Service | What it does here |
